@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English to Germany</title>
+<meta name="claude:search" content="A Thai-language study site for learning English toward a scholarship to study in Germany and the IELTS Academic test. Learners follow a train-line route from basics to band 7, study grammar notes, flip vocabulary flashcards, take a quiz, compute an IELTS band score, time a speaking cue card, and plan motivation letter phrases. Styled in black, red and gold like a German rail ticket; also an English course, IELTS prep hub or study planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: clear, encouraging, organised
+   IDEA a German rail ticket and route map: the learner rides from Bangkok to a German campus, each station a level
+   PICTURE the route line drawn large in the first screen, stations lit as the learner ticks them off
+   COLOUR white ground, ink black, Bundesrot #d9001b accent, gold #ffcc00 field; night #121214
+   TYPE Barlow Condensed for numbers and English titles + IBM Plex Sans Thai for text
+   LAYOUT title across the top, route full width beneath; sections as bands; phone stacks route vertically */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#111113,#f2f1ec);--mute:light-dark(#5b5b62,#a9a8a2);--red:light-dark(#d9001b,#ff4d5e);--gold:#ffcc00;--goldink:#1a1600;--panel:light-dark(#f5f4f0,#1d1d21);--line:light-dark(#dcdad3,#34343a);--ok:light-dark(#0a7d3b,#4fd18a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;letter-spacing:-.01em;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:19px}
+.en{font-family:"Barlow Condensed","IBM Plex Sans Thai",sans-serif;letter-spacing:0}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--red)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(32px,4.5vw,72px) max(5vw,16px)}
+.alt{background:var(--panel)}
+.gold{background:var(--gold);color:var(--goldink)}
+.dark{background:#111113;color:#f2f1ec}
+.dark a{color:var(--gold)}
+nav.top{position:sticky;top:0;z-index:10;background:#111113;color:#fff;display:flex;gap:4px 18px;align-items:center;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav.top .brand{font:700 22px "Barlow Condensed",sans-serif;display:flex;align-items:center;gap:8px;margin-right:auto;color:#fff;text-decoration:none}
+.flag{display:inline-grid;width:22px;height:15px;grid-template-rows:1fr 1fr 1fr;border-radius:2px;overflow:hidden}
+.flag i:nth-child(1){background:#000;outline:1px solid #444}.flag i:nth-child(2){background:#dd0000}.flag i:nth-child(3){background:#ffce00}
+.links{display:flex;gap:2px 14px;overflow-x:auto;scrollbar-width:none}
+.links a{color:#ddd;text-decoration:none;font-size:15px;white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent}
+.links a:hover,.links a:focus-visible{color:#fff;border-color:var(--gold)}
+.lead{font-size:18px;color:var(--mute)}
+.gold .lead,.gold p{color:var(--goldink)}
+.dark .lead{color:#c9c8c2}
+/* route */
+.route{position:relative;margin-top:28px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+.route::before{content:"";position:absolute;left:8%;right:8%;top:38px;height:10px;border-radius:5px;background:var(--line)}
+.route .fill{position:absolute;left:8%;top:38px;height:10px;border-radius:5px;background:var(--red);transition:width .6s ease}
+.st{position:relative;text-align:center;padding:0 6px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px}
+.st .dot{width:86px;height:86px;border-radius:50%;background:var(--bg);border:5px solid var(--line);display:grid;place-items:center;font:700 26px "Barlow Condensed",sans-serif;transition:.25s;position:relative;z-index:1}
+.st.on .dot{border-color:var(--red);background:var(--red);color:#fff}
+.st.cur .dot{border-color:var(--red);box-shadow:0 0 0 7px color-mix(in srgb,var(--red) 22%,transparent)}
+.st div{display:flex;flex-direction:column;align-items:center}
+.st b{font-size:16px}
+.st small{color:var(--mute);font-size:14px;line-height:1.4;max-width:16ch}
+.st:focus-visible .dot{outline:3px solid var(--gold);outline-offset:3px}
+.ticket{margin-top:30px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;border:2px dashed var(--line);border-radius:14px;padding:16px 20px}
+.ticket .big{font:700 clamp(40px,6vw,64px)/1 "Barlow Condensed",sans-serif;color:var(--red);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:500 16px "IBM Plex Sans Thai",sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:inherit}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn:active{transform:translateY(1px)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}
+.alt .card{background:var(--bg)}
+.card .tag{display:inline-block;font:600 15px "Barlow Condensed",sans-serif;background:var(--gold);color:var(--goldink);padding:1px 9px;border-radius:6px;margin-bottom:8px}
+details{border-top:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:500;min-height:40px;display:flex;align-items:center}
+.ex{background:var(--panel);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:15px}
+.alt .ex{background:color-mix(in srgb,var(--panel) 50%,var(--bg))}
+.ex em{color:var(--red);font-style:normal;font-weight:700}
+/* flashcards */
+.deckbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid currentColor;background:transparent;color:inherit;font:500 15px "IBM Plex Sans Thai",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--goldink);color:var(--gold);border-color:var(--goldink)}
+.fcwrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.fc{background:#fff;color:#111;border-radius:18px;min-height:300px;padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;border:0;font:inherit;box-shadow:0 10px 0 #111113;position:relative}
+.fc .w{font:700 clamp(40px,6vw,60px)/1 "Barlow Condensed",sans-serif}
+.fc .pos{color:#666;margin-top:6px}
+.fc .th{font-size:22px;font-weight:700;color:#d9001b}
+.fc .s{font-size:16px;color:#333;margin-top:10px;max-width:40ch}
+.fc .hint{position:absolute;bottom:12px;font-size:13px;color:#777}
+.meter{height:12px;background:color-mix(in srgb,var(--goldink) 18%,transparent);border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--goldink);transition:width .3s}
+/* quiz */
+.q{font-size:19px;font-weight:500;margin-bottom:12px}
+.opts{display:grid;gap:8px}
+.opt{min-height:48px;text-align:left;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "IBM Plex Sans Thai",sans-serif;cursor:pointer}
+.opt:hover{border-color:var(--ink)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--bg))}
+.explain{margin-top:12px;padding:12px 14px;border-left:4px solid var(--gold);background:var(--panel);border-radius:0 8px 8px 0}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.dots i{width:26px;height:8px;border-radius:4px;background:var(--line)}
+.dots i.r{background:var(--ok)}.dots i.w{background:var(--red)}.dots i.c{background:var(--ink)}
+/* ielts */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500}
+td.n{white-space:nowrap;font-family:"Barlow Condensed",sans-serif;font-size:18px}
+.calc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-size:15px;font-weight:500;margin-bottom:4px}
+input,select{width:100%;min-height:44px;font:16px "IBM Plex Sans Thai",sans-serif;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.sub{font-size:13px;color:var(--mute);margin-top:3px}
+.result{text-align:center;background:#111113;color:#fff;border-radius:18px;padding:24px}
+.result .big{font:700 clamp(72px,11vw,120px)/1 "Barlow Condensed",sans-serif;color:var(--gold)}
+.bars{display:grid;gap:6px;margin-top:14px;text-align:left}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.4em;gap:8px;align-items:center;font-size:14px}
+.bar span{height:10px;border-radius:5px;background:#333;overflow:hidden}
+.bar span i{display:block;height:100%;background:var(--gold)}
+.bar b{font-family:"Barlow Condensed",sans-serif;font-size:18px;text-align:right}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tab{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px "IBM Plex Sans Thai",sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.tip{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;margin-bottom:12px}
+.tip .n{font:700 22px "Barlow Condensed",sans-serif;color:var(--red)}
+.timer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.cue{background:#fff;color:#111;border-radius:14px;padding:20px;border-left:10px solid var(--red)}
+.cue ul{margin:8px 0 0;padding-left:20px}
+.clock{font:700 clamp(64px,10vw,104px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.phase{font-size:17px;color:var(--gold);margin-bottom:6px}
+/* phrases */
+.phr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.phr .t{font-size:15px;color:var(--mute)}
+.copy{min-height:40px;padding:0 12px;border-radius:8px;border:2px solid var(--line);background:transparent;color:inherit;cursor:pointer;font:14px "IBM Plex Sans Thai",sans-serif}
+/* plan */
+.weeks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wk{border:2px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;cursor:pointer;background:var(--bg)}
+.wk input{width:22px;height:22px;min-height:0;margin-top:4px;accent-color:var(--red)}
+.wk .wn{font:700 20px "Barlow Condensed",sans-serif;color:var(--red)}
+.wk p{grid-column:2;margin:0;font-size:15px;color:var(--mute)}
+.wk.done{border-color:var(--ok)}
+.note{font-size:13px;color:var(--mute)}
+footer{background:#111113;color:#bbb;padding:36px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer a{color:var(--gold)}
+@media(max-width:900px){.grid3,.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}.fcwrap,.calc,.timer{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .grid3,.grid2,.weeks,.fields{grid-template-columns:minmax(0,1fr)}
+ .route{grid-template-columns:minmax(0,1fr);gap:10px}
+ .route::before{left:36px;right:auto;top:30px;bottom:30px;width:8px;height:auto}
+ .route .fill{left:36px;top:30px;width:8px!important;height:var(--h,0)}
+ .st{flex-direction:row;text-align:left;gap:14px;padding:0}
+ .st .dot{width:80px;height:60px;flex:none;border-radius:30px;font-size:22px}
+ .st div{display:flex;flex-direction:column;align-items:flex-start}
+ .ticket{grid-template-columns:minmax(0,1fr)}
+ table{font-size:14px}th,td{padding:8px 6px}
+}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="เมนูหลัก">
+ <a class="brand" href="#top"><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span>English to Germany</a>
+ <div class="links">
+  <a href="#basics">พื้นฐาน</a><a href="#vocab">คำศัพท์</a><a href="#quiz">แบบฝึก</a><a href="#ielts">IELTS</a><a href="#speaking">Speaking</a><a href="#scholarship">ทุน</a><a href="#plan">แผน 12 สัปดาห์</a>
+ </div>
+</nav>
+
+<header class="band" id="top">
+ <div class="wrap">
+  <h1>เส้นทางภาษาอังกฤษ<br>สู่ทุนเรียนต่อเยอรมัน</h1>
+  <p class="lead">เริ่มจากไวยากรณ์พื้นฐาน ไปจนถึงเทคนิคทำคะแนน IELTS Academic และการเขียน Motivation Letter กดที่สถานีเพื่อบันทึกว่าคุณผ่านขั้นไหนแล้ว</p>
+  <div class="route" id="route"><div class="fill" id="fill"></div></div>
+  <div class="ticket">
+   <div class="big" id="tkPct">0%</div>
+   <div><b id="tkNext">สถานีถัดไป</b><div class="note" id="tkHint">ความคืบหน้าบันทึกไว้ในเบราว์เซอร์นี้</div></div>
+   <a class="btn red" id="tkGo" href="#basics">ไปเรียนต่อ</a>
+  </div>
+ </div>
+</header>
+
+<section class="band alt" id="basics">
+ <div class="wrap">
+  <h2>พื้นฐานที่ต้องแม่นก่อนเตรียม IELTS</h2>
+  <p class="lead">หกหัวข้อไวยากรณ์ที่คนไทยพลาดบ่อยที่สุดในงานเขียนและการพูด กดเปิดดูตัวอย่างแต่ละข้อ</p>
+  <div class="grid3" id="gram"></div>
+ </div>
+</section>
+
+<section class="band gold" id="vocab">
+ <div class="wrap">
+  <h2>คำศัพท์: แฟลชการ์ด</h2>
+  <p class="lead">กดที่การ์ดเพื่อพลิกดูความหมาย แล้วเลือกว่า “จำได้” หรือ “ทบทวนอีก” คำที่ยังไม่จำจะวนกลับมา</p>
+  <div class="deckbar" id="decks"></div>
+  <div class="fcwrap">
+   <button class="fc" id="fc" aria-live="polite"></button>
+   <div>
+    <h3 id="deckName"></h3>
+    <p id="deckDesc"></p>
+    <div class="meter"><i id="deckBar" style="width:0"></i></div>
+    <p style="margin-top:8px"><b id="deckCount"></b></p>
+    <div class="row">
+     <button class="btn" id="know">จำได้แล้ว</button>
+     <button class="btn ghost" id="again">ทบทวนอีก</button>
+     <button class="btn ghost" id="speak" title="ฟังเสียงอ่าน">ฟังเสียง</button>
+     <button class="btn ghost" id="resetDeck">เริ่มชุดใหม่</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="quiz">
+ <div class="wrap grid2">
+  <div>
+   <h2>แบบฝึกหัด 12 ข้อ</h2>
+   <p class="lead">ไวยากรณ์และคำศัพท์ระดับ B1–B2 แบบที่เจอใน IELTS ทุกข้อมีคำอธิบายภาษาไทย</p>
+   <div class="dots" id="qdots"></div>
+   <p id="qscore" class="note"></p>
+   <button class="btn ghost" id="qreset">เริ่มทำใหม่</button>
+  </div>
+  <div id="qbox" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="band alt" id="ielts">
+ <div class="wrap">
+  <h2>IELTS Academic: รู้จักข้อสอบและคำนวณคะแนน</h2>
+  <p class="lead">ทุนและหลักสูตรภาษาอังกฤษในเยอรมันส่วนใหญ่ขอ overall 6.5 ขึ้นไป บางหลักสูตรกำหนดคะแนนขั้นต่ำรายทักษะด้วย ตรวจกับหน้าหลักสูตรที่คุณสมัครเสมอ</p>
+  <div class="scroll"><table>
+   <thead><tr><th>ทักษะ</th><th>เวลา</th><th>รูปแบบ</th><th>เป้าหมายสำหรับ 6.5–7</th></tr></thead>
+   <tbody>
+    <tr><td><b>Listening</b></td><td class="n">30 นาที</td><td>40 ข้อ 4 ตอน (ฉบับกระดาษมีเวลาโอนคำตอบเพิ่ม 10 นาที)</td><td>ถูก 26–31 ข้อ</td></tr>
+    <tr><td><b>Reading</b></td><td class="n">60 นาที</td><td>40 ข้อ จากบทความวิชาการ 3 บท</td><td>ถูก 27–32 ข้อ</td></tr>
+    <tr><td><b>Writing</b></td><td class="n">60 นาที</td><td>Task 1 อธิบายกราฟ 150 คำ, Task 2 เรียงความ 250 คำ (Task 2 มีน้ำหนักเป็นสองเท่า)</td><td>ตอบครบทุกประเด็น ใช้ประโยคซับซ้อนได้แม่น</td></tr>
+    <tr><td><b>Speaking</b></td><td class="n">11–14 นาที</td><td>สัมภาษณ์ 3 ส่วน: คำถามทั่วไป, พูดเดี่ยว 2 นาที, อภิปราย</td><td>พูดต่อเนื่อง ขยายความเองได้</td></tr>
+   </tbody>
+  </table></div>
+
+  <div class="calc" style="margin-top:36px">
+   <div>
+    <h3>เครื่องคำนวณ Overall Band</h3>
+    <p class="note">ใส่จำนวนข้อที่ถูกของ Listening/Reading ระบบจะแปลงเป็น band โดยประมาณ (ตารางแปลงจริงต่างกันเล็กน้อยในแต่ละชุด)</p>
+    <div class="fields">
+     <div><label for="cL">Listening (ข้อที่ถูก / 40)</label><input id="cL" type="number" min="0" max="40" value="29"><div class="sub" id="cLb"></div></div>
+     <div><label for="cR">Reading (ข้อที่ถูก / 40)</label><input id="cR" type="number" min="0" max="40" value="27"><div class="sub" id="cRb"></div></div>
+     <div><label for="cW">Writing</label><select id="cW"></select></div>
+     <div><label for="cS">Speaking</label><select id="cS"></select></div>
+     <div><label for="cT">คะแนนเป้าหมาย</label><select id="cT"></select></div>
+    </div>
+    <p class="note" style="margin-top:12px">การปัดเศษ: ค่าเฉลี่ยลงท้าย .25 ปัดขึ้นเป็น .5 และ .75 ปัดขึ้นเป็นจำนวนเต็มถัดไป</p>
+   </div>
+   <div class="result" aria-live="polite">
+    <div>Overall band</div>
+    <div class="big" id="cOut">6.5</div>
+    <div id="cAvg" class="note" style="color:#bbb"></div>
+    <div id="cGap" style="margin-top:6px"></div>
+    <div class="bars" id="cBars"></div>
+   </div>
+  </div>
+
+  <h3 style="margin-top:44px">เทคนิครายทักษะ</h3>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="grid2" id="tabBody"></div>
+ </div>
+</section>
+
+<section class="band dark" id="speaking">
+ <div class="wrap">
+  <h2>ฝึก Speaking Part 2 แบบจับเวลาจริง</h2>
+  <p class="lead">เตรียม 1 นาที พูด 2 นาที ฝึกพูดออกเสียงตาม cue card ให้ครบทุกข้อ ถ้าพูดไม่ถึง 2 นาที ให้เติมเหตุผลและตัวอย่าง</p>
+  <div class="timer">
+   <div class="cue" id="cue"></div>
+   <div>
+    <div class="phase" id="phase">พร้อมเริ่ม</div>
+    <div class="clock" id="clock">1:00</div>
+    <div class="row" style="margin-top:14px">
+     <button class="btn red" id="tStart">เริ่มจับเวลา</button>
+     <button class="btn ghost" id="tReset" style="border-color:#fff;color:#fff">รีเซ็ต</button>
+     <button class="btn ghost" id="tNext" style="border-color:#fff;color:#fff">หัวข้อใหม่</button>
+    </div>
+    <p class="note" style="color:#bbb;margin-top:14px">โครงพูดที่ใช้ได้กับทุกหัวข้อ: เกริ่นว่าจะพูดถึงอะไร → ตอบ who/what/when ทีละข้อ → เล่าเหตุการณ์หนึ่งให้เห็นภาพ → ปิดด้วยความรู้สึกหรือสิ่งที่ได้เรียนรู้</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="scholarship">
+ <div class="wrap">
+  <h2>ภาษาอังกฤษสำหรับใบสมัครทุน</h2>
+  <p class="lead">ทุนเรียนต่อเยอรมันที่คนไทยสมัครบ่อย เช่น DAAD, Erasmus Mundus (ร่วมกับมหาวิทยาลัยในเยอรมัน) และทุนมูลนิธิทางการเมือง (Stiftungen) ล้วนต้องใช้เอกสารภาษาอังกฤษที่เขียนดี ข้อกำหนดเปลี่ยนทุกปี ตรวจรอบล่าสุดที่ <a href="https://www.daad.de/en/" target="_blank" rel="noopener">daad.de</a> และ <a href="https://www.study-in-germany.de/en/" target="_blank" rel="noopener">study-in-germany.de</a></p>
+  <div class="grid2">
+   <div>
+    <h3>เช็กลิสต์เอกสารที่มักต้องใช้</h3>
+    <div id="docs"></div>
+    <h3 style="margin-top:26px">โครง Motivation Letter (1–2 หน้า)</h3>
+    <div id="letter"></div>
+   </div>
+   <div>
+    <h3>วลีที่ใช้ได้ทันที</h3>
+    <p class="note">กด “คัดลอก” แล้วนำไปปรับให้เป็นเรื่องของคุณเอง กรรมการอ่านจดหมายแบบสำเร็จรูปมาเยอะ ใส่รายละเอียดจริงเสมอ</p>
+    <div id="phrases"></div>
+    <h3 style="margin-top:26px">คำถามสัมภาษณ์ทุนที่พบบ่อย</h3>
+    <div id="interview"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="plan">
+ <div class="wrap">
+  <h2>แผนเตรียมตัว 12 สัปดาห์ สู่ band 6.5+</h2>
+  <p class="lead">สำหรับคนที่มีพื้นราว B1 วันละ 1.5–2 ชั่วโมง ติ๊กสัปดาห์ที่ทำเสร็จแล้ว</p>
+  <div class="row" style="margin-bottom:16px"><div class="meter" style="flex:1;max-width:420px;background:var(--line)"><i id="planBar" style="width:0;background:var(--red)"></i></div><b id="planTxt"></b></div>
+  <div class="weeks" id="weeks"></div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div><b style="color:#fff">English to Germany</b><br>เว็บฝึกภาษาอังกฤษสำหรับคนไทยที่เตรียมสมัครทุนเรียนต่อเยอรมัน</div>
+  <div>แหล่งข้อมูลทางการ:<br><a href="https://ielts.org" target="_blank" rel="noopener">ielts.org</a> · <a href="https://www.daad.de/en/" target="_blank" rel="noopener">daad.de</a> · <a href="https://www.daad.or.th" target="_blank" rel="noopener">DAAD Thailand</a></div>
+  <div class="note" style="color:#999;max-width:40ch">ตัวอย่างประโยค, cue card และตารางแปลงคะแนนในเว็บนี้เป็นสื่อฝึกที่เขียนขึ้นเอง ไม่ใช่ข้อสอบจริง</div>
+ </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem('e2g_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('e2g_'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- route ---------- */
+const stations=[
+ {k:'A2',t:'พื้นฐาน',d:'tense, articles, ประโยคพื้นฐาน',h:'#basics'},
+ {k:'B1',t:'คำศัพท์',d:'Academic words 300 คำแรก',h:'#vocab'},
+ {k:'B2',t:'แบบฝึก',d:'ไวยากรณ์ระดับ IELTS',h:'#quiz'},
+ {k:'6.0',t:'IELTS',d:'รู้จักข้อสอบ ทำ mock test',h:'#ielts'},
+ {k:'6.5+',t:'Speaking/Writing',d:'ฝึกจับเวลา ส่งตรวจ',h:'#speaking'},
+ {k:'DAAD',t:'สมัครทุน',d:'Motivation letter, สัมภาษณ์',h:'#scholarship'}];
+let done=store.get('route',[true,true,false,false,false,false]);
+const route=$('#route');
+route.insertAdjacentHTML('beforeend',stations.map((s,i)=>`<button class="st" data-i="${i}" aria-pressed="false"><span class="dot en">${s.k}</span><div><b>${s.t}</b><small>${s.d}</small></div></button>`).join(''));
+const drawRoute=()=>{
+ const n=done.filter(Boolean).length;let cur=done.indexOf(false);
+ route.querySelectorAll('.st').forEach((b,i)=>{b.classList.toggle('on',done[i]);b.classList.toggle('cur',i===cur);b.setAttribute('aria-pressed',done[i])});
+ const last=done.lastIndexOf(true);const frac=last<0?0:last/(stations.length-1);
+ const f=$('#fill');f.style.width=(frac*84)+'%';f.style.setProperty('--h',`calc(${frac} * (100% - 60px))`);
+ $('#tkPct').textContent=Math.round(n/stations.length*100)+'%';
+ if(cur<0){$('#tkNext').textContent='ครบทุกสถานีแล้ว พร้อมยื่นทุน!';$('#tkGo').href='#scholarship'}
+ else{$('#tkNext').textContent=`สถานีถัดไป: ${stations[cur].k} · ${stations[cur].t}`;$('#tkGo').href=stations[cur].h}
+};
+route.addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;const i=+b.dataset.i;done[i]=!done[i];store.set('route',done);drawRoute()});
+drawRoute();
+
+/* ---------- grammar ---------- */
+const gram=[
+ {tag:'Tenses',t:'Present Perfect vs Past Simple',d:'Past Simple ใช้กับเวลาที่จบแล้วและระบุได้ Present Perfect ใช้กับประสบการณ์หรือผลที่ยังเกี่ยวกับปัจจุบัน',x:['I <em>graduated</em> in 2022. (ระบุเวลา)','I <em>have worked</em> as an engineer for three years. (ยังทำอยู่)','✗ I have finished my degree last year. → ✓ I <em>finished</em> my degree last year.']},
+ {tag:'Articles',t:'a / an / the / ไม่มีคำนำหน้า',d:'ภาษาไทยไม่มี article จึงพลาดบ่อยที่สุด ใช้ the เมื่อทั้งผู้พูดและผู้ฟังรู้ว่าหมายถึงสิ่งไหน',x:['I want to study <em>a</em> master\'s degree in <em>the</em> field of renewable energy.','<em>The</em> University of Stuttgart is in Germany. (ชื่อเฉพาะที่มี of)','Education is important. (นามธรรมทั่วไป ไม่ใส่ the)']},
+ {tag:'Agreement',t:'Subject–verb agreement',d:'ประธานเอกพจน์ กริยาเติม s ในปัจจุบัน ระวังประธานยาวที่มีวลีคั่น',x:['The number of students <em>has</em> increased.','A number of students <em>have</em> applied.','Each of the participants <em>was</em> interviewed.']},
+ {tag:'Conditionals',t:'If-clauses สามแบบ',d:'ใช้ใน Writing Task 2 และ Speaking Part 3 เพื่อเสนอผลลัพธ์และสมมติฐาน',x:['Type 1: If governments <em>invest</em> in transport, traffic <em>will</em> decrease.','Type 2: If I <em>received</em> the scholarship, I <em>would</em> focus on research.','Type 3: If I <em>had started</em> earlier, I <em>would have achieved</em> 7.0.']},
+ {tag:'Passive',t:'Passive voice แบบวิชาการ',d:'ใช้มากใน Task 1 (กระบวนการ) และงานเขียนวิชาการเพื่อเน้นผลมากกว่าผู้กระทำ',x:['The raw materials <em>are heated</em> to 200°C.','It <em>is widely believed</em> that education reduces inequality.','The survey <em>was conducted</em> in 2024.']},
+ {tag:'Cohesion',t:'Linking words อย่างเป็นธรรมชาติ',d:'อย่าใส่ทุกประโยค เลือกให้ตรงความหมาย และระวังเครื่องหมายวรรคตอน',x:['Contrast: <em>However,</em> / <em>Whereas</em> / <em>Despite</em> + noun','Result: <em>As a result,</em> / <em>Consequently,</em>','✗ Although it is expensive, but it is useful. → ✓ Although it is expensive, it is useful.']}];
+$('#gram').innerHTML=gram.map(g=>`<div class="card"><span class="tag">${g.tag}</span><h3>${g.t}</h3><p style="font-size:15px">${g.d}</p><details><summary>ดูตัวอย่าง ${g.x.length} ข้อ</summary>${g.x.map(x=>`<div class="ex">${x}</div>`).join('')}</details></div>`).join('');
+
+/* ---------- flashcards ---------- */
+const decks={
+ academic:{n:'Academic Word List',d:'คำที่พบบ่อยในบทความวิชาการ ใช้ได้ทั้ง Reading และ Writing',w:[
+  ['analyse','verb','วิเคราะห์','This study analyses data from 30 countries.'],['significant','adj','สำคัญ, มีนัยสำคัญ','There was a significant increase in sales.'],['approach','noun','แนวทาง, วิธีการ','We need a new approach to urban planning.'],['evidence','noun','หลักฐาน','There is little evidence to support this claim.'],['factor','noun','ปัจจัย','Cost is a key factor in choosing a university.'],['assume','verb','สันนิษฐาน, ทึกทัก','Many people assume that cities are safer.'],['consequence','noun','ผลที่ตามมา','Pollution has serious consequences for health.'],['contribute','verb','มีส่วนช่วย','Tourism contributes to economic growth.'],['sustainable','adj','ยั่งยืน','Germany invests in sustainable energy.'],['fluctuate','verb','ขึ้นลง, ผันผวน','Prices fluctuated between 2010 and 2020.']]},
+ scholarship:{n:'ภาษาทุนและการสมัคร',d:'คำที่เจอในประกาศทุน แบบฟอร์ม และจดหมายแนะนำตัว',w:[
+  ['eligible','adj','มีคุณสมบัติตามเกณฑ์','Applicants must be eligible for a master\'s programme.'],['deadline','noun','วันปิดรับสมัคร','The application deadline is in October.'],['transcript','noun','ใบแสดงผลการเรียน','Please upload an official transcript.'],['stipend','noun','เงินค่าครองชีพรายเดือน','The scholarship includes a monthly stipend.'],['referee','noun','ผู้เขียนจดหมายรับรอง','Two referees must submit letters.'],['motivation','noun','แรงจูงใจ','Explain your motivation for this programme.'],['curriculum vitae','noun','ประวัติย่อ (CV)','Attach a CV in Europass format.'],['enrol','verb','ลงทะเบียนเรียน','I plan to enrol in the winter semester.'],['proficiency','noun','ความเชี่ยวชาญ, ระดับความสามารถ','Proof of English proficiency is required.'],['commitment','noun','ความมุ่งมั่น','The letter shows my commitment to public service.']]},
+ topics:{n:'คำศัพท์ตามหัวข้อ IELTS',d:'หัวข้อที่ออกบ่อย: สิ่งแวดล้อม เทคโนโลยี การศึกษา เมือง',w:[
+  ['emissions','noun','การปล่อยก๊าซ (มลพิษ)','Car emissions are a major cause of pollution.'],['urbanisation','noun','การขยายตัวของเมือง','Rapid urbanisation creates housing problems.'],['infrastructure','noun','โครงสร้างพื้นฐาน','Public infrastructure needs more funding.'],['curriculum','noun','หลักสูตร','Schools should update their curriculum.'],['obesity','noun','โรคอ้วน','Childhood obesity is rising.'],['renewable','adj','หมุนเวียนใช้ใหม่ได้','Renewable energy is becoming cheaper.'],['automation','noun','ระบบอัตโนมัติ','Automation may replace some jobs.'],['affordable','adj','ราคาที่จ่ายไหว','Housing is no longer affordable in big cities.'],['detrimental','adj','เป็นผลเสีย','Screen time can be detrimental to sleep.'],['incentive','noun','สิ่งจูงใจ','Tax incentives encourage green business.']]}};
+let deck=store.get('deck','academic'),known=store.get('known',{}),queue=[],flipped=false;
+const fc=$('#fc');
+const buildQ=()=>{const k=known[deck]||[];queue=decks[deck].w.map((_,i)=>i).filter(i=>!k.includes(i));flipped=false};
+const drawDeck=()=>{
+ $('#decks').innerHTML=Object.entries(decks).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${k===deck}">${v.n}</button>`).join('');
+ const D=decks[deck],k=(known[deck]||[]).length;
+ $('#deckName').textContent=D.n;$('#deckDesc').textContent=D.d;
+ $('#deckBar').style.width=(k/D.w.length*100)+'%';$('#deckCount').textContent=`จำได้ ${k} จาก ${D.w.length} คำ`;
+ if(!queue.length){fc.innerHTML=`<div class="w">Fertig!</div><div class="s">ครบทั้งชุดแล้ว (Fertig = เสร็จแล้ว ในภาษาเยอรมัน) กด “เริ่มชุดใหม่” เพื่อทบทวนอีกรอบ</div>`;return}
+ const [w,p,th,s]=D.w[queue[0]];
+ fc.innerHTML=flipped?`<div class="th">${th}</div><div class="pos en">${w} · ${p}</div><div class="s">“${s}”</div><span class="hint">กดเพื่อพลิกกลับ</span>`:`<div class="w">${w}</div><div class="pos">${p}</div><span class="hint">กดเพื่อดูความหมาย</span>`;
+};
+$('#decks').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;deck=b.dataset.k;store.set('deck',deck);buildQ();drawDeck()});
+fc.addEventListener('click',()=>{if(!queue.length)return;flipped=!flipped;drawDeck()});
+$('#know').addEventListener('click',()=>{if(!queue.length)return;(known[deck]=known[deck]||[]).push(queue.shift());store.set('known',known);flipped=false;drawDeck()});
+$('#again').addEventListener('click',()=>{if(queue.length<1)return;queue.push(queue.shift());flipped=false;drawDeck()});
+$('#resetDeck').addEventListener('click',()=>{known[deck]=[];store.set('known',known);buildQ();drawDeck()});
+$('#speak').addEventListener('click',()=>{if(!queue.length||!window.speechSynthesis)return;try{const [w,, ,s]=decks[deck].w[queue[0]];const u=new SpeechSynthesisUtterance(flipped?s:w);u.lang='en-GB';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}});
+buildQ();drawDeck();
+
+/* ---------- quiz ---------- */
+const quiz=[
+ ['I ___ in Bangkok since 2019.',['live','lived','have lived','am living'],2,'มีคำว่า since บอกจุดเริ่มต้นที่ต่อเนื่องถึงปัจจุบัน จึงใช้ Present Perfect'],
+ ['The graph shows that the number of tourists ___ sharply in 2020.',['falls','fell','has fallen','is falling'],1,'ปี 2020 เป็นอดีตที่จบแล้ว ใน Task 1 ใช้ Past Simple กับข้อมูลปีที่ผ่านมา'],
+ ['___ the high cost, many students choose to study in Germany.',['Although','Because','Despite','However'],2,'Despite ตามด้วยคำนาม (the high cost) ส่วน Although ต้องตามด้วยประโยค'],
+ ['If I ___ more time, I would practise speaking every day.',['have','had','will have','would have'],1,'Conditional type 2 (สมมติที่ไม่จริงตอนนี้): If + past simple, would + V1'],
+ ['Each of the applicants ___ required to submit a CV.',['are','is','were','be'],1,'Each of + พหูพจน์ ประธานจริงคือ each จึงเป็นเอกพจน์'],
+ ['The data ___ collected from 500 participants.',['was','were','has','did'],0,'ในงานเขียนทั่วไปใช้ data เป็นเอกพจน์ได้ (was) และเป็น passive voice'],
+ ['Choose the most formal word: “We need to ___ the problem.”',['look into','address','deal with','sort out'],1,'address เป็นคำทางการเหมาะกับ Writing ส่วนตัวเลือกอื่นเป็น phrasal verb ที่ไม่ค่อยทางการ'],
+ ['Germany has one of ___ education systems in Europe.',['the most strong','the strongest','stronger','most strongest'],1,'คำคุณศัพท์สั้นใช้ -est และต้องมี the ใน superlative'],
+ ['“Detrimental” means…',['ประโยชน์','อันตราย / ผลเสีย','ตัดสินใจ','รายละเอียด'],1,'detrimental (to) = เป็นผลเสียต่อ เช่น detrimental to health'],
+ ['She applied ___ the DAAD scholarship last October.',['to','for','in','at'],1,'apply for + สิ่งที่ขอ (ทุน, งาน) ส่วน apply to + องค์กร/มหาวิทยาลัย'],
+ ['Which sentence is correct?',['I am interesting in engineering.','I am interested in engineering.','I interest on engineering.','I am interested for engineering.'],1,'-ed บอกความรู้สึกของคน (interested) -ing บอกลักษณะของสิ่ง (interesting) และใช้ in'],
+ ['___, online learning offers flexibility; ___, it requires self-discipline.',['First / Second','On the one hand / on the other hand','Because / so','Moreover / therefore'],1,'On the one hand… on the other hand ใช้เสนอสองมุมมองที่ต่างกัน เหมาะกับ discussion essay']];
+let qs=store.get('quiz',{i:0,a:[]});
+const drawQuiz=()=>{
+ $('#qdots').innerHTML=quiz.map((_,i)=>`<i class="${qs.a[i]===undefined?(i===qs.i?'c':''):(qs.a[i]===quiz[i][2]?'r':'w')}"></i>`).join('');
+ const right=qs.a.filter((x,i)=>x===quiz[i][2]).length;
+ $('#qscore').textContent=`ทำแล้ว ${qs.a.filter(x=>x!==undefined&&x!==null).length}/${quiz.length} ข้อ · ถูก ${right} ข้อ`;
+ if(qs.i>=quiz.length){const pct=right/quiz.length;$('#qbox').innerHTML=`<div class="card"><h3>ได้ ${right}/${quiz.length} คะแนน</h3><p>${pct>=.83?'ยอดเยี่ยม พื้นฐานแน่นพอเริ่มทำ mock test เต็มชุดได้แล้ว':pct>=.58?'ดีมาก ทบทวนข้อที่ผิดในหมวดพื้นฐานอีกรอบ แล้วไปต่อที่ IELTS':'ลองย้อนอ่านหมวดพื้นฐานด้านบนแล้วทำใหม่ จะเห็นพัฒนาการชัดเจน'}</p><button class="btn red" id="qagain">ทำอีกครั้ง</button></div>`;return}
+ const [q,o,c,ex]=quiz[qs.i],a=qs.a[qs.i],ans=a!==undefined&&a!==null;
+ $('#qbox').innerHTML=`<p class="note">ข้อ ${qs.i+1} จาก ${quiz.length}</p><div class="q">${esc(q)}</div><div class="opts">${o.map((x,j)=>`<button class="opt ${ans?(j===c?'right':j===a?'wrong':''):''}" data-j="${j}" ${ans?'disabled':''}>${esc(x)}</button>`).join('')}</div>${ans?`<div class="explain"><b>${a===c?'ถูกต้อง':'ยังไม่ถูก'}</b> ${esc(ex)}</div><div class="row" style="margin-top:14px"><button class="btn" id="qnext">${qs.i<quiz.length-1?'ข้อถัดไป':'ดูผลคะแนน'}</button></div>`:''}`;
+};
+$('#qbox').addEventListener('click',e=>{
+ const o=e.target.closest('.opt');if(o&&!o.disabled){qs.a[qs.i]=+o.dataset.j;store.set('quiz',qs);drawQuiz();return}
+ if(e.target.id==='qnext'){qs.i++;store.set('quiz',qs);drawQuiz()}
+ if(e.target.id==='qagain'){qs={i:0,a:[]};store.set('quiz',qs);drawQuiz()}});
+$('#qreset').addEventListener('click',()=>{qs={i:0,a:[]};store.set('quiz',qs);drawQuiz()});
+drawQuiz();
+
+/* ---------- band calculator ---------- */
+const LT=[[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[0,0]];
+const RT=[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[0,0]];
+const conv=(t,n)=>{n=Math.max(0,Math.min(40,Math.round(+n||0)));return t.find(r=>n>=r[0])[1]};
+const bands=[];for(let b=9;b>=4;b-=.5)bands.push(b);
+const fill=(id,v)=>{$(id).innerHTML=bands.map(b=>`<option value="${b}" ${b===v?'selected':''}>${b.toFixed(1)}</option>`).join('')};
+const cs=store.get('calc',{L:29,R:27,W:6,S:6.5,T:6.5});
+$('#cL').value=cs.L;$('#cR').value=cs.R;fill('#cW',cs.W);fill('#cS',cs.S);fill('#cT',cs.T);
+const round=x=>{const f=x-Math.floor(x);return Math.floor(x)+(f<.25?0:f<.75?.5:1)};
+const calc=()=>{
+ const L=conv(LT,$('#cL').value),R=conv(RT,$('#cR').value),W=+$('#cW').value,S=+$('#cS').value,T=+$('#cT').value;
+ store.set('calc',{L:+$('#cL').value,R:+$('#cR').value,W,S,T});
+ $('#cLb').textContent=`≈ band ${L.toFixed(1)}`;$('#cRb').textContent=`≈ band ${R.toFixed(1)}`;
+ const avg=(L+R+W+S)/4,o=round(avg);
+ $('#cOut').textContent=o.toFixed(1);$('#cAvg').textContent=`ค่าเฉลี่ย ${avg.toFixed(3).replace(/0+$/,'').replace(/\.$/,'')}`;
+ const sc=[['Listening',L],['Reading',R],['Writing',W],['Speaking',S]];
+ const low=sc.filter(x=>x[1]<T).map(x=>x[0]);
+ $('#cGap').innerHTML=o>=T?`<span style="color:var(--gold)">ถึงเป้า ${T.toFixed(1)} แล้ว</span>${low.length?` แต่ ${low.join(', ')} ยังต่ำกว่าเป้า ตรวจว่าหลักสูตรกำหนดคะแนนรายทักษะไหม`:''}`:`ขาดอีก ${(T-o).toFixed(1)} band · เน้น ${low.join(', ')||'ทุกทักษะ'}`;
+ $('#cBars').innerHTML=sc.map(([n,v])=>`<div class="bar"><span style="background:none;height:auto">${n}</span><span><i style="width:${v/9*100}%;background:${v<T?'#ff4d5e':'var(--gold)'}"></i></span><b>${v.toFixed(1)}</b></div>`).join('');
+};
+['#cL','#cR','#cW','#cS','#cT'].forEach(id=>$(id).addEventListener('input',calc));
+calc();
+
+/* ---------- skill tips ---------- */
+const tips={
+ Listening:[['อ่านคำถามล่วงหน้า','ใช้ช่วงเวลาก่อนเสียงเริ่ม ขีดเส้นใต้ keyword และเดาชนิดคำที่ต้องเติม (ตัวเลข ชื่อ คำนาม)'],['ระวังคำหลอก','ผู้พูดมักพูดคำตอบแรกแล้วแก้ทีหลัง เช่น “Tuesday… oh no, actually Thursday”'],['สะกดให้ถูก','ผิดสะกดหรือเกินจำนวนคำที่กำหนด (NO MORE THAN TWO WORDS) ไม่ได้คะแนน'],['ฟังหลายสำเนียง','ฝึกจาก BBC, ABC Australia และพอดแคสต์ เพราะข้อสอบมีหลายสำเนียง']],
+ Reading:[['อย่าอ่านทุกคำ','Skim หาโครงเรื่องใน 2–3 นาที แล้ว scan หาคำตอบจาก keyword และคำพ้องความหมาย'],['TRUE/FALSE/NOT GIVEN','FALSE = บทความบอกตรงข้าม, NOT GIVEN = ไม่มีข้อมูลเลย อย่าใช้ความรู้ของตัวเอง'],['คุมเวลา 20 นาทีต่อบท','ข้อไหนติดเกิน 2 นาทีให้ข้ามก่อน ไม่มีการหักคะแนนเมื่อตอบผิด จึงห้ามเว้นว่าง'],['Matching headings','อ่านประโยคแรกและสุดท้ายของย่อหน้า มักบอกใจความหลัก']],
+ Writing:[['Task 2 ก่อน','Task 2 ให้คะแนนเป็นสองเท่าของ Task 1 ทำ Task 2 ใน 40 นาทีแรก'],['โครง 4 ย่อหน้า','Introduction (paraphrase + จุดยืน) → Body 1 → Body 2 → Conclusion ห้ามเพิ่มความเห็นใหม่ในบทสรุป'],['Task 1 ต้องมี overview','สรุปแนวโน้มหลักหนึ่งถึงสองประโยค ไม่ต้องใส่ความคิดเห็น'],['ตอบให้ครบโจทย์','ถ้าโจทย์ถามสองคำถาม ต้องตอบทั้งสอง เป็นจุดที่เสีย Task Response บ่อยที่สุด']],
+ Speaking:[['ขยายคำตอบ','Part 1 ตอบ 2–3 ประโยค: คำตอบ + เหตุผล + ตัวอย่าง'],['ขอคำถามซ้ำได้','“Could you repeat the question, please?” ไม่เสียคะแนน แต่ห้ามขอให้อธิบายคำศัพท์ใน Part 1'],['ใช้ filler อย่างเป็นธรรมชาติ','“That\'s an interesting question…”, “Let me think…” ดีกว่าเงียบ'],['อัดเสียงตัวเอง','ฟังย้อนเพื่อตรวจ ending sounds (-s, -ed) ที่คนไทยมักไม่ออกเสียง']]};
+const models={
+ Listening:['ตัวอย่าง Form completion','Name: ________ (ONE WORD)<br>Course start date: ________<br><br>เสียง: “My surname is <em>Fischer</em>, F-I-S-C-H-E-R… and the course begins on the <em>3rd of October</em>.”'],
+ Reading:['ตัวอย่าง TRUE/FALSE/NOT GIVEN','บทความ: “Tuition at most public universities in Germany is free for undergraduates.”<br><br>Most German public universities charge high fees. → <em>FALSE</em><br>German students prefer private universities. → <em>NOT GIVEN</em>'],
+ Writing:['ตัวอย่างย่อหน้าเปิด Task 2','<b>Question:</b> Some people think university education should be free. To what extent do you agree?<br><br>It is often argued that higher education should be provided <em>at no cost</em> to students. <em>I strongly agree with this view</em>, as free tuition widens access to learning and <em>benefits society as a whole</em>.'],
+ Speaking:['ตัวอย่างคำตอบ Part 1','<b>Q:</b> Do you prefer studying alone or with others?<br><br>I <em>generally prefer</em> studying alone, <em>mainly because</em> I can focus better. <em>That said</em>, before exams I like to join a study group to test each other.']};
+let tab=store.get('tab','Writing');
+const drawTabs=()=>{
+ $('#tabs').innerHTML=Object.keys(tips).map(k=>`<button class="tab en" role="tab" aria-selected="${k===tab}" data-k="${k}" style="font-size:18px">${k}</button>`).join('');
+ const m=models[tab];
+ $('#tabBody').innerHTML=`<div>${tips[tab].map((t,i)=>`<div class="tip"><span class="n">${i+1}</span><div><b>${t[0]}</b><br><span style="font-size:15px">${t[1]}</span></div></div>`).join('')}</div><div class="card"><span class="tag">${m[0]}</span><div class="ex" style="font-size:16px">${m[1]}</div><p class="note" style="margin:8px 0 0">ตัวอย่างที่เขียนขึ้นเพื่อฝึก ไม่ใช่ข้อสอบจริง</p></div>`;
+};
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=b.dataset.k;store.set('tab',tab);drawTabs()});
+drawTabs();
+
+/* ---------- speaking timer ---------- */
+const cues=[
+ ['Describe a place you would like to study abroad.',['where it is','how you learned about it','what you would study there','and explain why you want to study there.']],
+ ['Describe a skill you learned that took a long time.',['what the skill is','when you started learning it','how you learned it','and explain why it took so long.']],
+ ['Describe a person who has influenced your education.',['who this person is','how you know them','what they did','and explain how they influenced you.']],
+ ['Describe an important decision you made.',['what the decision was','when you made it','what alternatives you had','and explain why it was important.']],
+ ['Describe a piece of technology you find useful.',['what it is','how often you use it','what you use it for','and explain why it is useful to you.']]];
+let ci=store.get('cue',0)%cues.length,tm=null,left=60,stage=0;
+const drawCue=()=>{const [t,p]=cues[ci];$('#cue').innerHTML=`<b class="en" style="font-size:24px;line-height:1.2;display:block">${t}</b><div style="margin-top:8px;color:#555">You should say:</div><ul>${p.map(x=>`<li>${x}</li>`).join('')}</ul>`};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+const tick=()=>{left--;if(left<=0){if(stage===1){stage=2;left=120;$('#phase').textContent='พูดได้เลย (2 นาที)'}else{clearInterval(tm);tm=null;stage=3;left=0;$('#phase').textContent='หมดเวลา! ผู้สอบจะถามต่อ 1–2 คำถามสั้นๆ';$('#tStart').textContent='เริ่มจับเวลา'}}$('#clock').textContent=fmt(left)};
+const resetT=()=>{clearInterval(tm);tm=null;stage=0;left=60;$('#clock').textContent=fmt(left);$('#phase').textContent='พร้อมเริ่ม';$('#tStart').textContent='เริ่มจับเวลา'};
+$('#tStart').addEventListener('click',()=>{
+ if(tm){clearInterval(tm);tm=null;$('#tStart').textContent='ทำต่อ';return}
+ if(stage===0||stage===3){if(stage===3)left=60;stage=1;$('#phase').textContent='เวลาเตรียม (จดโน้ตสั้นๆ)'}
+ $('#tStart').textContent='หยุดชั่วคราว';tm=setInterval(tick,1000)});
+$('#tReset').addEventListener('click',resetT);
+$('#tNext').addEventListener('click',()=>{ci=(ci+1)%cues.length;store.set('cue',ci);drawCue();resetT()});
+drawCue();
+
+/* ---------- scholarship ---------- */
+const docs=['ผลสอบภาษาอังกฤษ (IELTS/TOEFL) ที่ยังไม่หมดอายุ (ปกติ 2 ปี)','CV แบบตาราง มีวันที่ชัดเจน (หลายทุนแนะนำรูปแบบ Europass)','Motivation letter หรือ statement of purpose','จดหมายรับรองจากอาจารย์หรือหัวหน้างาน 1–2 ฉบับ','ทรานสคริปต์และใบปริญญา พร้อมคำแปลภาษาอังกฤษที่รับรองแล้ว','หลักฐานประสบการณ์ทำงาน (บางทุนกำหนดขั้นต่ำ 2 ปี)'];
+let dchk=store.get('docs',[]);
+const drawDocs=()=>{$('#docs').innerHTML=docs.map((d,i)=>`<label class="wk ${dchk[i]?'done':''}" style="margin-bottom:8px;font-weight:400"><input type="checkbox" data-i="${i}" ${dchk[i]?'checked':''}><span>${d}</span></label>`).join('')};
+$('#docs').addEventListener('change',e=>{const i=+e.target.dataset.i;dchk[i]=e.target.checked;store.set('docs',dchk);drawDocs()});
+drawDocs();
+const letter=[['เปิดเรื่อง','ระบุหลักสูตรและมหาวิทยาลัยที่สมัคร พร้อมประโยคเดียวที่บอกเป้าหมายของคุณ'],['ภูมิหลังการศึกษา','วิชาหรือโปรเจกต์ที่เกี่ยวข้องโดยตรง ใส่ผลลัพธ์ที่วัดได้'],['ประสบการณ์ทำงาน','งานที่ทำให้เห็นปัญหาที่อยากแก้ เชื่อมกับหลักสูตร'],['ทำไมต้องเยอรมัน','อ้างถึงรายวิชา อาจารย์ หรือห้องแล็บที่เจาะจง ไม่ใช่แค่ “การศึกษามีคุณภาพ”'],['แผนหลังจบ','จะกลับมาใช้ความรู้กับประเทศไทยอย่างไร (สำคัญมากสำหรับทุนพัฒนา)'],['ปิดท้าย','ขอบคุณสั้นๆ และย้ำความพร้อม']];
+$('#letter').innerHTML=letter.map((l,i)=>`<div class="tip"><span class="n">${i+1}</span><div><b>${l[0]}</b><br><span style="font-size:15px">${l[1]}</span></div></div>`).join('');
+const phrases=[['I am writing to apply for the Master\'s programme in … at …','เปิดจดหมาย'],['My interest in … began when I …','เล่าจุดเริ่มต้น'],['During my undergraduate studies, I developed a strong foundation in …','ภูมิหลังการศึกษา'],['This experience made me realise the need for …','เชื่อมประสบการณ์กับเป้าหมาย'],['The programme\'s focus on … aligns closely with my research interests.','เหตุผลที่เลือกหลักสูตร'],['Upon completing my degree, I intend to return to Thailand and …','แผนหลังจบ'],['I am confident that this scholarship would enable me to …','ปิดท้าย']];
+$('#phrases').innerHTML=phrases.map((p,i)=>`<div class="phr"><div><div class="en" style="font-size:19px;line-height:1.3">${esc(p[0])}</div><div class="t">${p[1]}</div></div><button class="copy" data-i="${i}">คัดลอก</button></div>`).join('');
+$('#phrases').addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;try{await navigator.clipboard.writeText(phrases[+b.dataset.i][0]);b.textContent='คัดลอกแล้ว'}catch(err){b.textContent='คัดลอกไม่ได้'}setTimeout(()=>b.textContent='คัดลอก',1600)});
+const iv=[['Why did you choose Germany rather than another country?','พูดถึงหลักสูตรเฉพาะ ความเชื่อมโยงกับอุตสาหกรรม และสิ่งที่ประเทศไทยจะได้ ไม่ใช่แค่ “ไม่เสียค่าเล่าเรียน”'],['How will your studies benefit your home country?','ยกตัวอย่างปัญหาจริงในงานของคุณ และบอกว่าจะนำความรู้ไปใช้กับหน่วยงานใด'],['What will you do if you face difficulties adapting?','เล่าประสบการณ์ที่เคยปรับตัวมาก่อน และแผนเช่น เรียนภาษาเยอรมันพื้นฐานก่อนเดินทาง'],['Tell us about a challenge you overcame.','ใช้โครง STAR: Situation, Task, Action, Result ภายใน 1–2 นาที']];
+$('#interview').innerHTML=iv.map(q=>`<details><summary class="en" style="font-size:19px">${q[0]}</summary><div class="ex">${q[1]}</div></details>`).join('');
+
+/* ---------- 12-week plan ---------- */
+const weeks=[['ทดสอบระดับ','ทำ mock test เต็มชุด 1 ชุด จดคะแนนแต่ละทักษะ'],['พื้นฐานไวยากรณ์','Tenses, articles, agreement + ศัพท์ AWL วันละ 15 คำ'],['Reading พื้นฐาน','Skim/scan วันละ 1 บทความ ฝึก T/F/NG'],['Listening พื้นฐาน','Section 1–2 วันละ 1 ชุด จดคำที่ฟังผิด'],['Writing Task 1','ฝึก overview และคำบอกแนวโน้ม 4 ชิ้น'],['Writing Task 2','โครง 4 ย่อหน้า เขียน 3 เรียงความ ให้คนตรวจ'],['Speaking Part 1–2','อัดเสียงวันละ 2 cue card ตรวจการออกเสียง'],['Mock test ครั้งที่ 2','วัดผลเทียบสัปดาห์ที่ 1 ปรับแผนตามจุดอ่อน'],['เสริมจุดอ่อน','ทุ่มเวลา 60% กับทักษะที่ต่ำสุด'],['Speaking Part 3 + Writing','ฝึกตอบคำถามเชิงความคิดเห็น เรียงความจับเวลา 40 นาที'],['Mock test เต็มรูปแบบ 2 ชุด','จำลองวันสอบจริง ตรงเวลาทุกส่วน'],['พักและทบทวน','ทบทวนศัพท์และข้อผิดพลาดที่จดไว้ ไม่เรียนเรื่องใหม่']];
+let wk=store.get('weeks',[true,true,true,false,false,false,false,false,false,false,false,false]);
+const drawWeeks=()=>{
+ $('#weeks').innerHTML=weeks.map((w,i)=>`<label class="wk ${wk[i]?'done':''}"><input type="checkbox" data-i="${i}" ${wk[i]?'checked':''}><span class="wn">สัปดาห์ ${i+1} · ${w[0]}</span><p>${w[1]}</p></label>`).join('');
+ const n=wk.filter(Boolean).length;$('#planBar').style.width=(n/12*100)+'%';$('#planTxt').textContent=`เสร็จ ${n}/12 สัปดาห์`;
+};
+$('#weeks').addEventListener('change',e=>{const i=+e.target.dataset.i;wk[i]=e.target.checked;store.set('weeks',wk);drawWeeks()});
+drawWeeks();
+}
+</script>
+</body>
+</html>
